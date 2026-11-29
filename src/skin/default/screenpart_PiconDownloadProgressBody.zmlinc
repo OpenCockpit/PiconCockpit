@@ -1,0 +1,56 @@
+# the progress of the download of the picons: the operation, the bar, the name of the picon under each other; the status at the
+# bottom
+- param: {name: "width"}
+- param: {name: "height"}
+- table:
+    width: "$width"
+    height: "$height"
+    columns: ["*"]
+    rows: [40, 12, 20, 14, 40, "*", 40]
+    body:
+      - row:
+          # the operation
+          - cell:
+              children:
+                - widget:
+                    font: "$md_body_large"
+                    halign: "left"
+                    name: "operation"
+                    transparent: "1"
+                    valign: "center"
+      - row:
+          - cell: {}
+      - row:
+          # the bar
+          - cell:
+              children:
+                - widget:
+                    backgroundColor: "md_surface_container"
+                    cornerRadius: "$radius_bar_thick"
+                    foregroundColor: "md_primary"
+                    name: "slider1"
+                    transparent: "0"
+      - row:
+          - cell: {}
+      - row:
+          # the name of the picon
+          - cell:
+              children:
+                - widget:
+                    font: "$md_body_large"
+                    halign: "left"
+                    name: "name"
+                    transparent: "1"
+                    valign: "center"
+      - row:
+          - cell: {}
+      - row:
+          # the status
+          - cell:
+              children:
+                - widget:
+                    font: "$md_body_large"
+                    halign: "left"
+                    name: "status"
+                    transparent: "1"
+                    valign: "center"
