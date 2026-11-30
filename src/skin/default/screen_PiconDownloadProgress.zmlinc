@@ -2,12 +2,14 @@ screen:
   name: "PiconDownloadProgress"
   position: "fill"
   children:
+    # the size of the dialog: of the window and, less its trims, of the body
+    - local: {name: "dialog_width", value: "900"}
+    - local: {name: "dialog_height", value: "350"}
     - xmlinc:
         file: "screenpart_Window.ymlinc"
         position: "510,365"
-        dialog_height: "350"
-        dialog_width: "900"
-        size: "$dialog_width,$dialog_height"
+        width: "$dialog_width"
+        height: "$dialog_height"
         window_inset_x: "$window_dialog_body_x"
     - xmlinc:
         file: "screenpart_PiconDownloadProgressBody.ymlinc"
