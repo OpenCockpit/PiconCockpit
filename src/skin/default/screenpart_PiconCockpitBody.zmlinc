@@ -4,8 +4,9 @@
 - table:
     width: "$width"
     height: "$height"
-    columns: ["*", 20, 280]
+    columns: ["*", 280]
     rows: ["*"]
+    spacing: "20,0"
     body:
       - row:
           # the picon sets
@@ -33,7 +34,6 @@
                                   font: "$md_body_medium"
                                   flags: RT_HALIGN_LEFT|RT_VALIGN_CENTER
                                   value: 0
-          - cell: {}
           # the preview
           - cell:
               children:
