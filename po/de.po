@@ -153,5 +153,8 @@ msgstr "von"
 msgid "Menu"
 msgstr "Menü"
 
+msgid "Select directory"
+msgstr "Verzeichnis-Auswahl"
+
 msgid "Continue in background"
 msgstr "Im Hintergrund fortsetzen"

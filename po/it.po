@@ -153,5 +153,8 @@ msgstr "di"
 msgid "Menu"
 msgstr "Menu"
 
+msgid "Select directory"
+msgstr ""
+
 msgid "Continue in background"
 msgstr ""

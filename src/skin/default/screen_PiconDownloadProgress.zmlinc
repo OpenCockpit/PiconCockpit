@@ -5,14 +5,14 @@ screen:
     # the size of the dialog: of the window and, less its trims, of the body
     - local: {name: "dialog_width", value: "900"}
     - local: {name: "dialog_height", value: "350"}
-    - xmlinc:
-        file: "screenpart_Window.ymlinc"
+    - include:
+        file: "screenpart_Window"
         position: "510,365"
         width: "$dialog_width"
         height: "$dialog_height"
         window_inset_x: "$window_dialog_body_x"
-    - xmlinc:
-        file: "screenpart_PiconDownloadProgressBody.ymlinc"
+    - include:
+        file: "screenpart_PiconDownloadProgressBody"
         position: "$window_dialog_body_x,$window_dialog_body_y"
         width: "$dialog_width-$window_dialog_trim_x"
         height: "$dialog_height-$window_dialog_trim_y"
