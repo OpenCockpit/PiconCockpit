@@ -5,6 +5,7 @@
 import os
 import uuid
 from urllib.parse import urljoin, urlparse, quote
+from twisted.internet import reactor
 
 from Screens.Screen import Screen
 from Screens.MessageBox import MessageBox
@@ -66,6 +67,7 @@ class PiconCockpit(Screen):
         logger.info("...")
         Screen.__init__(self, session)
         self.skinName = "PiconCockpit"
+        self.closed = False    # set by close(): what is still being loaded is ignored when it arrives
 
         self.web_client = WebRequestsAsync()
 
@@ -91,6 +93,18 @@ class PiconCockpit(Screen):
         self.first_start = True
         self.onLayoutFinish.append(self.__onLayoutFinish)
         self.onClose.append(self.__onClose)
+
+    def isClosed(self):
+        return self.closed is not False    # None once enigma2 has torn the screen down
+
+    def close(self, *args):
+        self.closed = True
+        Screen.close(self, *args)
+
+    @staticmethod
+    def inMainThread(function):
+        """The downloader calls back in its own thread: have *function* called in the main thread."""
+        return lambda result: reactor.callFromThread(function, result)
 
     def onSelectionChanged(self):
         logger.info("...")
@@ -152,7 +166,7 @@ class PiconCockpit(Screen):
                 logger.warning("Picon directory does not exist: %s", self.picon_dir)
 
             downloader = self.web_client.downloadFileAsync(url, download_file)
-            downloader.addCallback(self.gotPiconSetInfo).addErrback(self.downloadError)
+            downloader.addCallback(self.inMainThread(self.gotPiconSetInfo)).addErrback(self.inMainThread(self.downloadError))
             downloader.start()
         except Exception as e:
             logger.error("Error in getPiconSetInfo: %s", e)
@@ -161,11 +175,15 @@ class PiconCockpit(Screen):
 
     def gotPiconSetInfo(self, _result):
         logger.info("...")
+        if self.isClosed():
+            return
         self.createList(True)
         self.onSelectionChanged()
 
     def downloadError(self, failure, url=None):
         logger.info("...")
+        if self.isClosed():
+            return
         if url:
             logger.error("url: %s, failure: %s", url, failure)
         else:
@@ -238,8 +256,8 @@ class PiconCockpit(Screen):
                     logger.debug("green: Saving to file: %s", download_file)
 
                     downloader = self.web_client.downloadFileAsync(url, download_file)
-                    downloader.addCallback(lambda result: self.downloadPicons(result, picon_set))
-                    downloader.addErrback(lambda error: self.downloadError(error, url))
+                    downloader.addCallback(self.inMainThread(lambda result: self.downloadPicons(result, picon_set)))
+                    downloader.addErrback(self.inMainThread(lambda error: self.downloadError(error, url)))
                     downloader.start()
 
                 except Exception as e:
@@ -253,6 +271,8 @@ class PiconCockpit(Screen):
 
     def downloadPicons(self, _result=None, picon_set=None):
         logger.info("...")
+        if self.isClosed():
+            return
         logger.debug("downloadPicons: picon_set = %s", picon_set)
         if not picon_set:
             logger.error("No picon set provided")
@@ -488,8 +508,8 @@ class PiconCockpit(Screen):
             if not os.path.exists(picon_path):
                 try:
                     downloader = self.web_client.downloadFileAsync(url, picon_path)
-                    downloader.addCallback(lambda result: self.showPreview(result, picon_path))
-                    downloader.addErrback(lambda error: self.showPreview(error, picon_path))
+                    downloader.addCallback(self.inMainThread(lambda result: self.showPreview(result, picon_path)))
+                    downloader.addErrback(self.inMainThread(lambda error: self.showPreview(error, picon_path)))
                     downloader.start()
                 except Exception as e:
                     logger.error("url: %s, e: %s", url, e)
@@ -498,5 +518,7 @@ class PiconCockpit(Screen):
 
     def showPreview(self, _result=None, path=None):
         logger.info("...")
+        if self.isClosed():
+            return
         self["preview"].show()
         self["preview"].instance.setPixmap(LoadPixmap(path, cached=False))
