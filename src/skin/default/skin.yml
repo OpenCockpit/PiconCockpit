@@ -1,0 +1,8 @@
+skin:
+  children:
+    - include:
+        file: "globals"
+    - include:
+        file: "screen_PiconCockpit"
+    - include:
+        file: "screen_PiconDownloadProgress"
