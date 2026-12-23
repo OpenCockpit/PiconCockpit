@@ -17,7 +17,7 @@
                     itemCornerRadiusSelected: "$radius_item"
                     size: "e,$height/$list_item_height*$list_item_height"
                     source: "list"
-                    converter: "COCTemplatedMultiContentEx"
+                    converter: "TemplatedMultiContent"
                     fonts: ["$md_body_medium"]
                     item:
                       height: "$list_item_height"
